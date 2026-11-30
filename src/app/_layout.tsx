@@ -1,13 +1,43 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { useState } from 'react';
 import { useColorScheme } from 'react-native';
 
-import AppTabs from '@/components/app-tabs';
+import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
+import { createQueryClient } from '@/shared/query/query-client';
+
+function RootStack() {
+  const { status, user } = useAuth();
+  const signedIn = status === 'authenticated';
+
+  return (
+    <Stack screenOptions={{ headerTitle: '', headerBackButtonDisplayMode: 'minimal' }}>
+      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="welcome" />
+        <Stack.Screen name="login" />
+        <Stack.Screen name="register" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="profile-edit" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
+  const [queryClient] = useState(createQueryClient);
+
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AppTabs />
+      <QueryClientProvider client={queryClient}>
+        <AuthProvider>
+          <RootStack />
+        </AuthProvider>
+      </QueryClientProvider>
     </ThemeProvider>
   );
 }

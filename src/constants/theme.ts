@@ -12,6 +12,15 @@ export const Colors = {
     backgroundElement: '#F0F0F3',
     backgroundSelected: '#E0E1E6',
     textSecondary: '#60646C',
+    border: '#D9D9E0',
+    primary: '#0B7A68',
+    onPrimary: '#ffffff',
+    danger: '#C62828',
+    dangerSoft: '#FDECEC',
+    success: '#1B7F3B',
+    successSoft: '#E6F4EA',
+    warning: '#8A5A00',
+    warningSoft: '#FFF4D6',
   },
   dark: {
     text: '#ffffff',
@@ -19,6 +28,15 @@ export const Colors = {
     backgroundElement: '#212225',
     backgroundSelected: '#2E3135',
     textSecondary: '#B0B4BA',
+    border: '#3A3D42',
+    primary: '#3CC7AE',
+    onPrimary: '#002B24',
+    danger: '#FF8A80',
+    dangerSoft: '#3A1D1D',
+    success: '#7BD88F',
+    successSoft: '#1C3324',
+    warning: '#FFD166',
+    warningSoft: '#3A3120',
   },
 } as const;
 
@@ -55,3 +73,6 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/** Minimum touch target size (Apple HIG 44pt / Material 48dp). */
+export const MinTouchTarget = 44;
