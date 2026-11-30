@@ -28,6 +28,9 @@ function RootStack() {
         <Stack.Screen name="manage/profile" />
         <Stack.Screen name="manage/credentials" />
         <Stack.Screen name="manage/credential-new" />
+        <Stack.Screen name="manage/services" />
+        <Stack.Screen name="manage/service-form" />
+        <Stack.Screen name="manage/availability" />
       </Stack.Protected>
 
       <Stack.Protected guard={signedIn && user?.role === 'admin'}>

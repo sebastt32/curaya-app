@@ -3,13 +3,15 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { authApi } from '@/features/auth/api';
 import { useAuth } from '@/features/auth/auth-provider';
 import { ApiError } from '@/shared/api/http-client';
-import type { ProfessionalProfile } from '@/shared/api/types';
+import type { AvailabilityBlock, ProfessionalProfile } from '@/shared/api/types';
 
 import {
   practiceApi,
   practiceKeys,
   type CredentialUpload,
   type ProfessionalProfileRequest,
+  type ServiceRequest,
+  type ServiceUpdate,
 } from '../api';
 
 export function useSpecialties() {
@@ -80,5 +82,47 @@ export function useDeleteCredential() {
   return useMutation({
     mutationFn: practiceApi.deleteCredential,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: practiceKeys.credentials }),
+  });
+}
+
+export function useMyServices() {
+  return useQuery({ queryKey: practiceKeys.services, queryFn: practiceApi.services });
+}
+
+export function useSaveService(id: string | undefined) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: ServiceRequest) =>
+      id ? practiceApi.updateService(id, body) : practiceApi.createService(body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: practiceKeys.services }),
+  });
+}
+
+export function useUpdateService() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, body }: { id: string; body: ServiceUpdate }) =>
+      practiceApi.updateService(id, body),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: practiceKeys.services }),
+  });
+}
+
+export function useDeleteService() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: practiceApi.deleteService,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: practiceKeys.services }),
+  });
+}
+
+export function useAvailability() {
+  return useQuery({ queryKey: practiceKeys.availability, queryFn: practiceApi.availability });
+}
+
+export function useSaveAvailability() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (blocks: AvailabilityBlock[]) => practiceApi.saveAvailability(blocks),
+    onSuccess: (saved) => queryClient.setQueryData(practiceKeys.availability, saved),
   });
 }
