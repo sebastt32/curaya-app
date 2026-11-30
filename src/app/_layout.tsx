@@ -22,6 +22,11 @@ function RootStack() {
 
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="profile-edit" />
+        <Stack.Screen name="booking/[id]" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={signedIn && user?.role === 'client'}>
+        <Stack.Screen name="book/[serviceId]" />
       </Stack.Protected>
 
       <Stack.Protected guard={signedIn && user?.role === 'professional'}>
