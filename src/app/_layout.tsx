@@ -23,6 +23,16 @@ function RootStack() {
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="profile-edit" />
       </Stack.Protected>
+
+      <Stack.Protected guard={signedIn && user?.role === 'professional'}>
+        <Stack.Screen name="manage/profile" />
+        <Stack.Screen name="manage/credentials" />
+        <Stack.Screen name="manage/credential-new" />
+      </Stack.Protected>
+
+      <Stack.Protected guard={signedIn && user?.role === 'admin'}>
+        <Stack.Screen name="admin/credential/[id]" />
+      </Stack.Protected>
     </Stack>
   );
 }
