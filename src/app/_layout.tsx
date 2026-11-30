@@ -4,10 +4,16 @@ import { useState } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/features/auth/auth-provider';
+import {
+  useNotificationObserver,
+  usePushRegistration,
+} from '@/features/notifications/use-push-notifications';
 import { createQueryClient } from '@/shared/query/query-client';
 
 function RootStack() {
   const { status, user } = useAuth();
+  usePushRegistration();
+  useNotificationObserver();
   const signedIn = status === 'authenticated';
 
   return (
