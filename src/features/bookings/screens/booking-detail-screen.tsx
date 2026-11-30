@@ -6,6 +6,10 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-provider';
+import { ReviewForm } from '@/features/reviews/components/review-form';
+import { useSubmitReview } from '@/features/reviews/hooks/use-submit-review';
+import { canReview } from '@/features/reviews/review-rules';
+import type { Booking } from '@/shared/api/types';
 import { getErrorMessage } from '@/shared/api/error-messages';
 import { ErrorState, InlineError, LoadingState } from '@/shared/ui/state-views';
 
@@ -55,6 +59,12 @@ export function BookingDetailScreen() {
         onAction={(next) => action.run(item, next)}
         pendingAction={action.pending?.action ?? null}
       />
+      {canReview(item, role) ? <ReviewSection booking={item} /> : null}
+      {role === 'client' && item.hasReview ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Gracias por calificar esta cita.
+        </ThemedText>
+      ) : null}
     </ScreenContainer>
   );
 }
@@ -62,3 +72,17 @@ export function BookingDetailScreen() {
 const styles = StyleSheet.create({
   card: { borderRadius: 16, padding: Spacing.three, gap: Spacing.one },
 });
+
+function ReviewSection({ booking }: { booking: Booking }) {
+  const submit = useSubmitReview(booking);
+  return (
+    <ThemedView type="backgroundElement" style={styles.card}>
+      <ReviewForm
+        onSubmit={(review) => submit.mutate(review)}
+        submitting={submit.isPending}
+        serverError={submit.error ? getErrorMessage(submit.error) : null}
+      />
+    </ThemedView>
+  );
+}
+

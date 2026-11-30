@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { MinTouchTarget, Spacing } from '@/constants/theme';
 import { MODALITY_LABELS } from '@/features/practice/service-rules';
+import { canReview } from '@/features/reviews/review-rules';
 import { useTheme } from '@/hooks/use-theme';
 import type { Booking, Role } from '@/shared/api/types';
 import { formatDateTime } from '@/shared/format/date';
@@ -42,6 +43,11 @@ export function BookingSummary({ booking, viewerRole }: Omit<Props, 'onPress'>) 
       {booking.address ? (
         <ThemedText type="small" themeColor="textSecondary">
           Dirección: {booking.address}
+        </ThemedText>
+      ) : null}
+      {canReview(booking, viewerRole) ? (
+        <ThemedText type="small" themeColor="primary">
+          Toca para calificar esta cita
         </ThemedText>
       ) : null}
     </>
